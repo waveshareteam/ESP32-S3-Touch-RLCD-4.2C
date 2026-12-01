@@ -10,7 +10,7 @@ idf_component_register(
         esp_lcd
         esp_lcd_touch
         esp_lcd_touch_cst816s
-        esp_rlcd_st7306
+        esp_lcd_st7306
         esp_lvgl_port
         lvgl
     PRIV_REQUIRES esp_timer esp_adc spiffs fatfs esp_psram waveshare__pcf85063a nvs_flash

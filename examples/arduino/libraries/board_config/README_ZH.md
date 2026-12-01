@@ -16,7 +16,7 @@ ESP32-S3-Touch-RLCD-4.2C，16 MB Flash、8 MB OPI PSRAM。
 
 ## 预期现象
 
-各示例使用与 ESP-IDF BSP 相同的屏幕命令、单色映射、触摸处理和外设接口。
+各示例共用 ST7306 库，屏幕命令和黑白红三色输出与 ESP-IDF BSP 一致。
 
 ## 常见问题
 

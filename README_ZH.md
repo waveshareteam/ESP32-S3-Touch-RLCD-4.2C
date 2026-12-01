@@ -33,7 +33,7 @@
 | 音频 | ES8311、ES7210、双麦克风录放 |
 | 存储卡 | microSD，SDMMC 1-bit |
 
-屏幕实际显示三种颜色，2 bit 表示像素编码位数，并非四级灰度。LVGL 内部使用 RGB565 渲染，由 BSP 转换为 ST7306 原生格式后发送到屏幕；像素映射见[显示驱动说明](examples/factory/components/esp_rlcd_st7306/README_ZH.md)。
+屏幕实际显示三种颜色，2 bit 表示像素编码位数，并非四级灰度。LVGL 内部使用 RGB565 渲染，由 BSP 转换为 ST7306 原生格式后发送到屏幕；像素映射见[显示驱动说明](examples/factory/components/esp_lcd_st7306/README_ZH.md)。
 
 ## 📦 快速开始
 

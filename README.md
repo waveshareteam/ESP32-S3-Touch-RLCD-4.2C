@@ -33,7 +33,7 @@ This repository provides matching ESP-IDF and Arduino examples 01–06, plus the
 | Audio | ES8311, ES7210, dual-microphone recording/playback |
 | Storage | microSD, SDMMC 1-bit |
 
-The display has three colors; 2-bit encoding does not mean four grayscale levels. LVGL renders in RGB565, and the BSP converts the framebuffer to the ST7306 native format. See the [display driver guide](examples/factory/components/esp_rlcd_st7306/README.md) for the pixel mapping.
+The display has three colors; 2-bit encoding does not mean four grayscale levels. LVGL renders in RGB565, and the BSP converts the framebuffer to the ST7306 native format. See the [display driver guide](examples/factory/components/esp_lcd_st7306/README.md) for the pixel mapping.
 
 ## 📦 Quick Start
 

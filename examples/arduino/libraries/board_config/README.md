@@ -16,7 +16,7 @@ Install the bundled libraries and include `board_config.h` from a sketch. `rlcd_
 
 ## Expected Result
 
-The examples use the same panel commands, monochrome mapping, touch processing and peripheral APIs as the ESP-IDF BSP.
+The examples use the shared ST7306 library for the same panel commands and black, white and red output as the ESP-IDF BSP.
 
 ## Troubleshooting
 

@@ -11,7 +11,7 @@
 #include "driver/i2s_tdm.h"
 
 #include "esp_lcd_touch_cst816s.h"
-#include "esp_rlcd_st7306.h"
+#include "esp_lcd_st7306.h"
 #include "st7306_rgb565.h"
 #include "esp_codec_dev_defaults.h"
 #include "pcf85063a.h"
