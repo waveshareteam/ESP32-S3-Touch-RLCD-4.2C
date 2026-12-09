@@ -4,7 +4,7 @@
 
 ## What It Does
 
-Displays city, temperature, weather condition, humidity and wind information in the monochrome layout. Networking uses the shared background service.
+Displays the city, temperature, weather condition, humidity and wind. Temperature and humidity use red accents. Networking uses the shared background service.
 
 ## Hardware Required
 

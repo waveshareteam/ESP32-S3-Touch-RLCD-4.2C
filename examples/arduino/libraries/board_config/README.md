@@ -4,7 +4,7 @@
 
 ## What It Does
 
-Shares the factory-derived display, touch, RTC, climate, SD and audio BSP across all Arduino examples. The UI helpers and hardware calls match the ESP-IDF examples.
+Shares the factory-derived display, CST836U touch, RTC, climate, SD and audio BSP across all Arduino examples. The UI helpers and hardware calls match the ESP-IDF examples.
 
 ## Hardware Required
 
@@ -12,11 +12,11 @@ ESP32-S3-Touch-RLCD-4.2C with 16 MB Flash and 8 MB OPI PSRAM.
 
 ## How to Run
 
-Install the bundled libraries and include `board_config.h` from a sketch. `rlcd_arduino_config.h` supplies the component configuration normally provided by ESP-IDF Kconfig.
+Install the bundled libraries and include `board_config.h` from a sketch. The BSP uses `esp_lcd_st7306` and `esp_lcd_touch_cst836u`. `rlcd_arduino_config.h` supplies the component configuration normally provided by ESP-IDF Kconfig.
 
 ## Expected Result
 
-The examples use the shared ST7306 library for the same panel commands and black, white and red output as the ESP-IDF BSP.
+The examples use the same panel commands, black, white and red output, touch handling and peripheral interfaces as the ESP-IDF BSP.
 
 ## Troubleshooting
 

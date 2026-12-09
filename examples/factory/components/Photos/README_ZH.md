@@ -30,7 +30,7 @@ SD 卡根目录/
     └── 02_red_plum_landscape.jpg
 ```
 
-把本组件 `sdcard_example/photo` 文件夹整体复制到 SD 卡根目录，即可使用两张 400 × 300 横屏普通 RGB JPEG：红围巾小狗和红梅山水。旧固件的相册会把红色转成黑白，测试前请先烧录更新后的三色相册固件。
+把本组件的 `sdcard_example/photo` 文件夹复制到 SD 卡根目录。打开 Photos，即可查看红围巾小狗和红梅山水两张 400 × 300 横屏 JPEG。
 
 ## 操作
 

@@ -4,7 +4,7 @@
 
 ## What It Does
 
-Provides activation, online voice conversation, wake-word detection and a monochrome interface. The BSP serializes audio access with Music and Mic Test.
+Provides activation and online voice conversation via **Hi ESP** or **Talk**. The BSP serializes audio access with Music and Mic Test.
 
 ## Hardware Required
 

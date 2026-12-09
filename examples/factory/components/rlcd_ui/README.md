@@ -4,7 +4,7 @@
 
 ## Overview
 
-Shared 400×48 white header with black titles and icons, an outlined black back button, and a short red accent along the bottom rule. Weather, Music, 2048, Photos, Sensor, Settings, Button Test and Mic Test use this component.
+Shared 400×48 black header with white titles, icons and a back arrow. Weather, Music, 2048, Photos, Sensor, Settings, Button Test and Mic Test use this component.
 
 ## Hardware
 
@@ -16,7 +16,7 @@ Call `rlcd_app_header_create()` under the LVGL lock and supply the existing back
 
 ## Expected Result
 
-Native 32×32 I1 icons use black glyphs on white. `rlcd_ui_primary_button()` styles primary actions red with white captions, black when pressed, and white with black captions when disabled. `rlcd_ui_secondary_button()` uses white backgrounds with black outlines and captions, and switches to black with white captions when pressed.
+Native 32×32 I1 header icons use white glyphs on black. `rlcd_ui_primary_button()` styles primary actions red with white captions, black when pressed, and white with black captions when disabled. `rlcd_ui_secondary_button()` uses white backgrounds with black outlines and captions, and switches to black with white captions when pressed.
 
 ## Notes
 
