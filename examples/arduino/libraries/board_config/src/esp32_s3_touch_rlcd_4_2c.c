@@ -11,9 +11,8 @@
 #include "driver/gpio.h"
 #include "driver/i2s_tdm.h"
 
-#include "esp_lcd_touch_cst816s.h"
+#include "esp_lcd_touch_cst836u.h"
 #include "esp_lcd_st7306.h"
-#include "st7306_rgb565.h"
 #include "esp_codec_dev_defaults.h"
 #include "pcf85063a.h"
 #include "esp_rom_sys.h"
@@ -1077,16 +1076,57 @@ static bool bsp_display_flush_ready(esp_lcd_panel_io_handle_t panel_io, esp_lcd_
     return false;
 }
 
+static uint8_t bsp_display_st7306_color(const uint8_t *pixel)
+{
+    const uint16_t rgb = (uint16_t)pixel[0] | ((uint16_t)pixel[1] << 8);
+    int r = (rgb >> 11) & 31;
+    int g = (rgb >> 5) & 63;
+    int b = rgb & 31;
+    r = (r << 3) | (r >> 2);
+    g = (g << 2) | (g >> 4);
+    b = (b << 3) | (b >> 2);
+
+    const int black_distance = r * r + g * g + b * b;
+    const int red_distance = (255 - r) * (255 - r) + g * g + b * b;
+    const int white_distance = (255 - r) * (255 - r) +
+                               (255 - g) * (255 - g) + (255 - b) * (255 - b);
+    if (red_distance < black_distance && red_distance < white_distance) {
+        return ST7306_COLOR_RED;
+    }
+    return white_distance < black_distance ? ST7306_COLOR_WHITE : ST7306_COLOR_BLACK;
+}
+
+static uint8_t bsp_display_st7306_pixel_bits(const uint8_t *pixel, uint8_t mask)
+{
+    const uint8_t color = bsp_display_st7306_color(pixel);
+    return color == ST7306_COLOR_BLACK ? mask : color == ST7306_COLOR_RED ? (mask & 0xCC) : (mask & 0x33);
+}
+
+static void bsp_display_pack_st7306(const uint8_t *src, uint8_t *dst)
+{
+    for (size_t x = 0; x < BSP_LCD_H_RES; x += 2) {
+        for (size_t y = 0; y < BSP_LCD_V_RES; y += 2) {
+            const uint8_t *row0 = src + y * BSP_LCD_RGB565_STRIDE + x * 2;
+            const uint8_t *row1 = row0 + BSP_LCD_RGB565_STRIDE;
+            /* The panel stores each 2x2 pixel group in one byte. */
+            *dst++ = bsp_display_st7306_pixel_bits(row0,     0xA0) |
+                     bsp_display_st7306_pixel_bits(row0 + 2, 0x50) |
+                     bsp_display_st7306_pixel_bits(row1,     0x0A) |
+                     bsp_display_st7306_pixel_bits(row1 + 2, 0x05);
+        }
+    }
+}
+
 static void bsp_display_flush(lv_display_t *disp, const lv_area_t *area, uint8_t *px_map)
 {
-    if (area->x1 != 0 || area->y1 != 0 ||
-        area->x2 != BSP_LCD_H_RES - 1 || area->y2 != BSP_LCD_V_RES - 1 ||
-        !st7306_rgb565_pack(px_map, BSP_LCD_RGB565_BYTES, BSP_LCD_RGB565_STRIDE,
-                            st7306_tx_fb, sizeof(st7306_tx_fb), false)) {
+    if (!px_map || area->x1 != 0 || area->y1 != 0 ||
+        area->x2 != BSP_LCD_H_RES - 1 || area->y2 != BSP_LCD_V_RES - 1) {
         ESP_LOGE(TAG, "ST7306 requires one full 400x300 RGB565 frame");
         lv_display_flush_ready(disp);
         return;
     }
+
+    bsp_display_pack_st7306(px_map, st7306_tx_fb);
 
     /* Align the ST7306 glass with the board's existing touch coordinates. */
     bsp_display_mirror_native_y(st7306_tx_fb, BSP_LCD_H_RES / 2, BSP_LCD_V_RES / 2);
@@ -1209,6 +1249,15 @@ static void bsp_touch_process_coordinates(esp_lcd_touch_handle_t tp,
     }
 }
 
+uint8_t bsp_touch_get_contacts(esp_lcd_touch_point_data_t *contacts, uint8_t capacity)
+{
+    if (!tp || !contacts || capacity == 0) {
+        return 0;
+    }
+    uint8_t count = 0;
+    return esp_lcd_touch_get_data(tp, contacts, &count, capacity) == ESP_OK ? count : 0;
+}
+
 esp_err_t bsp_touch_new(const bsp_touch_config_t *config, esp_lcd_touch_handle_t *ret_touch)
 {
     (void)config;
@@ -1231,10 +1280,17 @@ esp_err_t bsp_touch_new(const bsp_touch_config_t *config, esp_lcd_touch_handle_t
         .process_coordinates = bsp_touch_process_coordinates,
     };
     esp_lcd_panel_io_handle_t tp_io_handle = NULL;
-    esp_lcd_panel_io_i2c_config_t tp_io_config = ESP_LCD_TOUCH_IO_I2C_CST816S_CONFIG();
+    esp_lcd_panel_io_i2c_config_t tp_io_config = ESP_LCD_TOUCH_IO_I2C_CST836U_CONFIG();
     tp_io_config.scl_speed_hz = CONFIG_BSP_I2C_CLK_SPEED_HZ;
-    ESP_RETURN_ON_ERROR(esp_lcd_new_panel_io_i2c(i2c_handle, &tp_io_config, &tp_io_handle), TAG, "");
-    return esp_lcd_touch_new_i2c_cst816s(tp_io_handle, &tp_cfg, ret_touch);
+    ESP_RETURN_ON_ERROR(i2c_master_probe(i2c_handle, tp_io_config.dev_addr, 15), TAG,
+                        "CST836U did not respond at I2C address 0x15");
+    ESP_RETURN_ON_ERROR(esp_lcd_new_panel_io_i2c(i2c_handle, &tp_io_config, &tp_io_handle),
+                        TAG, "Create CST836U panel IO failed");
+    esp_err_t ret = esp_lcd_touch_new_i2c_cst836u(tp_io_handle, &tp_cfg, ret_touch);
+    if (ret != ESP_OK) {
+        esp_lcd_panel_io_del(tp_io_handle);
+    }
+    return ret;
 }
 
 static lv_display_t *bsp_display_lcd_init(void)

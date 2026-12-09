@@ -57,6 +57,13 @@
           "patterns": [
             "examples/esp-idf/*/components/esp_lcd_st7306/**"
           ]
+        },
+        {
+          "category": "first_party_wrapper",
+          "patterns": [
+            "examples/factory/components/esp_lcd_touch_cst836u/**",
+            "examples/esp-idf/*/components/esp_lcd_touch_cst836u/**"
+          ]
         }
       ]
     }

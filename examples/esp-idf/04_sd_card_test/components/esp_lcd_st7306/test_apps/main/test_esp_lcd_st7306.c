@@ -12,7 +12,10 @@
 #include "freertos/FreeRTOS.h"
 #include "freertos/semphr.h"
 #include "freertos/task.h"
-#include "st7306_rgb565.h"
+
+#define LCD_WIDTH       400
+#define LCD_HEIGHT      300
+#define LCD_FRAME_BYTES (LCD_WIDTH * LCD_HEIGHT / 4)
 
 #define LCD_HOST SPI3_HOST
 #define LCD_SCLK GPIO_NUM_11
@@ -34,7 +37,7 @@ static bool on_color_done(esp_lcd_panel_io_handle_t io,
 void app_main(void)
 {
     const spi_bus_config_t bus_config =
-        ST7306_PANEL_BUS_SPI_CONFIG(LCD_SCLK, LCD_MOSI, ST7306_RGB565_FRAME_BYTES);
+        ST7306_PANEL_BUS_SPI_CONFIG(LCD_SCLK, LCD_MOSI, LCD_FRAME_BYTES);
     ESP_ERROR_CHECK(spi_bus_initialize(LCD_HOST, &bus_config, SPI_DMA_CH_AUTO));
 
     SemaphoreHandle_t frame_sent = xSemaphoreCreateBinary();
@@ -55,7 +58,7 @@ void app_main(void)
     ESP_ERROR_CHECK(esp_lcd_panel_disp_on_off(panel, true));
     ESP_ERROR_CHECK(esp_lcd_panel_invert_color(panel, false));
 
-    uint8_t *frame = heap_caps_malloc(ST7306_RGB565_FRAME_BYTES, MALLOC_CAP_DMA);
+    uint8_t *frame = heap_caps_malloc(LCD_FRAME_BYTES, MALLOC_CAP_DMA);
     ESP_ERROR_CHECK(frame ? ESP_OK : ESP_ERR_NO_MEM);
     const struct {
         const char *name;
@@ -67,10 +70,9 @@ void app_main(void)
     };
     while (true) {
         for (size_t i = 0; i < sizeof(colors) / sizeof(colors[0]); ++i) {
-            memset(frame, colors[i].native_byte, ST7306_RGB565_FRAME_BYTES);
+            memset(frame, colors[i].native_byte, LCD_FRAME_BYTES);
             ESP_LOGI("st7306_test", "Fill %s", colors[i].name);
-            ESP_ERROR_CHECK(esp_lcd_panel_draw_bitmap(panel, 0, 0, ST7306_RGB565_WIDTH,
-                                                      ST7306_RGB565_HEIGHT, frame));
+            ESP_ERROR_CHECK(esp_lcd_panel_draw_bitmap(panel, 0, 0, LCD_WIDTH, LCD_HEIGHT, frame));
             ESP_ERROR_CHECK(xSemaphoreTake(frame_sent, pdMS_TO_TICKS(1000)) == pdTRUE
                                 ? ESP_OK : ESP_ERR_TIMEOUT);
             vTaskDelay(pdMS_TO_TICKS(2000));
