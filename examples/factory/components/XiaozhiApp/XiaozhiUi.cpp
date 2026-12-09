@@ -11,6 +11,9 @@ LV_FONT_DECLARE(font_puhui_20_4);
 
 namespace esp_brookesia::apps {
 namespace {
+constexpr char TALK_HINT[] = "Tap Talk to start.";
+constexpr char WAKE_HINT[] = "Say \"Hi ESP\"\nor tap Talk.";
+
 void plain(lv_obj_t *object)
 {
     lv_obj_remove_style_all(object);
@@ -55,24 +58,18 @@ bool XiaozhiUi::create(lv_obj_t *parent, ActionCallback action, void *context, b
     if (!parent) return false;
     destroy(); _action_callback = action; _context = context;
     _root = box(parent, 0, 0, 400, 300);
-    auto *header = box(_root, 0, 0, 400, RLCD_APP_HEADER_HEIGHT);
-    lv_obj_set_style_border_color(header, lv_color_black(), 0);
-    lv_obj_set_style_border_width(header, 1, 0);
-    lv_obj_set_style_border_side(header, LV_BORDER_SIDE_BOTTOM, 0);
-    auto *accent = box(header, 16, RLCD_APP_HEADER_HEIGHT - 4, 64, 4);
-    lv_obj_set_style_bg_color(accent, rlcd_ui_accent(), 0);
-    auto *title = label(header, "Xiaozhi AI", 16, 13, 205, &lv_font_montserrat_20);
-    lv_obj_set_style_text_color(title, lv_color_black(), 0);
+    auto *header = box(_root, 0, 0, 400, RLCD_APP_HEADER_HEIGHT, true);
+    auto *title = label(header, "AIChats", 16, 13, 205, &lv_font_montserrat_20);
+    lv_obj_set_style_text_color(title, lv_color_white(), 0);
     _network = label(header, "Offline", 233, 17, 88, &lv_font_montserrat_12);
-    lv_obj_set_style_text_color(_network, lv_color_black(), 0);
+    lv_obj_set_style_text_color(_network, lv_color_white(), 0);
     lv_obj_set_style_text_align(_network, LV_TEXT_ALIGN_RIGHT, 0);
     auto *back = lv_button_create(header); plain(back);
     lv_obj_set_pos(back, 335, 7); lv_obj_set_size(back, 53, 34);
-    lv_obj_set_style_radius(back, 4, 0);
     auto *arrow = label(back, LV_SYMBOL_LEFT, 0, 0, 28, &lv_font_montserrat_20);
+    lv_obj_set_style_text_color(arrow, lv_color_white(), 0);
     lv_obj_set_style_text_align(arrow, LV_TEXT_ALIGN_CENTER, 0); lv_obj_center(arrow);
     lv_obj_add_event_cb(back, onBack, LV_EVENT_CLICKED, this);
-    rlcd_ui_secondary_button(back);
 
     _face = box(_root, 24, 80, 112, 96);
     lv_obj_set_style_border_width(_face, 3, 0);
@@ -121,7 +118,7 @@ bool XiaozhiUi::create(lv_obj_t *parent, ActionCallback action, void *context, b
     lv_obj_set_style_bg_color(scroll, lv_color_black(), LV_PART_SCROLLBAR);
     lv_obj_set_style_bg_opa(scroll, LV_OPA_COVER, LV_PART_SCROLLBAR);
     lv_obj_set_style_width(scroll, 3, LV_PART_SCROLLBAR);
-    _chat = label(scroll, "Say \"你好小智\"\nor tap Talk.", 0, 0, 216, &font_puhui_20_4);
+    _chat = label(scroll, TALK_HINT, 0, 0, 216, &font_puhui_20_4);
     lv_obj_set_style_text_line_space(_chat, 4, 0);
 
     _activation = box(_root, 16, 55, 368, 234);
@@ -154,12 +151,13 @@ void XiaozhiUi::setAction(const char *value, bool enabled)
     if (enabled) lv_obj_remove_state(_action, LV_STATE_DISABLED);
     else lv_obj_add_state(_action, LV_STATE_DISABLED);
 }
-void XiaozhiUi::setChatMessage(const char *role, const char *value)
+void XiaozhiUi::setChatMessage(const char *role, const char *value, bool wake_word_available)
 {
     if (!_chat) return;
     const bool empty = !value || !value[0];
     text(_role, empty ? "CONVERSATION" : (role && !strcmp(role, "user") ? "YOU" : "XIAOZHI"));
-    if (text(_chat, empty ? "Say \"你好小智\"\nor tap Talk." : value))
+    const char *hint = wake_word_available ? WAKE_HINT : TALK_HINT;
+    if (text(_chat, empty ? hint : value))
         lv_obj_scroll_to_y(lv_obj_get_parent(_chat), 0, LV_ANIM_OFF);
 }
 void XiaozhiUi::clearChatMessages() { setChatMessage(nullptr, ""); }

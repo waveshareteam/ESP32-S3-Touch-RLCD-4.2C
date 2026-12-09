@@ -21,8 +21,9 @@ private:
     static void cycle(lv_timer_t *timer);
     static void touchEvent(lv_event_t *event);
     lv_obj_t *root_ = nullptr;
+    lv_obj_t *color_bars_ = nullptr;
     lv_timer_t *timer_ = nullptr;
-    uint8_t color_index_ = 0;
+    uint8_t pattern_index_ = 0;
     bool tap_pending_ = false;
     uint32_t tap_tick_ = 0;
 };
