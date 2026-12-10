@@ -4,7 +4,7 @@
 
 ## 功能
 
-每两秒读取 SHTC3 温度和相对湿度，采用相同的单色卡片界面显示。
+每两秒读取 SHTC3 温度和相对湿度，在白色卡片中显示，温度读数用红色标记。
 
 ## 硬件需求
 
@@ -12,7 +12,7 @@ ESP32-S3-Touch-RLCD-4.2C 开发板和 USB 数据线。
 
 ## 怎么运行
 
-安装 Arduino-ESP32 **3.3.12**，将项目文件夹位置设为 `examples/arduino`，或将其中的 `libraries` 复制到当前项目文件夹。打开 `03_shtc3.ino`，按以下设置上传。
+安装 Arduino-ESP32 **3.3.12**，在「文件 → 首选项」中把项目文件夹位置设为仓库的 `examples/arduino` 目录，或将仓库提供的库复制到当前项目文件夹的 `libraries` 目录。打开 `03_shtc3.ino`，按以下设置上传。
 
 | 工具菜单 | 取值 |
 | --- | --- |
@@ -20,7 +20,9 @@ ESP32-S3-Touch-RLCD-4.2C 开发板和 USB 数据线。
 | Flash Size | 16MB (128Mb) |
 | PSRAM | OPI PSRAM |
 | Partition Scheme | 16M Flash (3MB APP/9.9MB FATFS) |
+| USB Mode | Hardware CDC and JTAG |
 | USB CDC On Boot | Enabled |
+| 端口 | 开发板的 USB 串口 |
 
 ## 预期现象
 

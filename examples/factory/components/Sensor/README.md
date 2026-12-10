@@ -4,7 +4,7 @@
 
 ## What It Does
 
-Displays RTC date/time alongside temperature and humidity in monochrome cards. Hardware access is provided by the BSP.
+Displays RTC date and time above temperature and humidity cards. The temperature is highlighted in red. Hardware access is provided by the BSP.
 
 ## Hardware Required
 

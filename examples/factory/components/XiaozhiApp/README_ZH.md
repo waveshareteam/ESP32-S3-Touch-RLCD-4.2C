@@ -2,13 +2,13 @@
 
 [English](README.md) | [简体中文](README_ZH.md)
 
-移植自 the reference Xiaozhi application，保留激活、WebSocket 对话、Opus 编解码、WakeNet、消回声和语音打断流程。音频硬件配置同时核对了 the upstream Waveshare RLCD board definition 与 `BoxAudioCodec`。显示改为 400×300 的 LVGL I1 黑白界面，在 Brookesia 桌面显示为 AIChats。
+移植自 the reference Xiaozhi application，保留激活、WebSocket 对话、Opus 编解码、WakeNet、消回声和语音打断流程。音频硬件配置同时核对了 the upstream Waveshare RLCD board definition 与 `BoxAudioCodec`。应用在 Brookesia 桌面显示为 AIChats，使用 400×300 黑白红三色界面。
 
 ## 使用
 
 1. 用现有 Settings 配网功能连接可访问小智服务的 2.4 GHz 网络，再打开桌面的 AIChats。
 2. 未绑定的设备会显示激活码，在小智控制面板添加设备并输入该码。身份由本机 MAC 和 NVS 中生成的 UUID 决定，不使用参考设备的身份。
-3. 显示 Standby 后说“你好小智”或点击 Talk。说完由服务判断结束并回复；Stop 取消当前对话。小智讲话时可再次说唤醒词打断。
+3. 显示 Standby 后说 **Hi ESP** 或点击 **Talk**。说完由服务判断结束并回复，点 **Stop** 结束对话。播放回复时可再次说 **Hi ESP** 打断。
 4. 右侧显示最近一条识别结果或回复，长文本可以上下滚动。右上角返回按钮和原有底部导航手势可返回桌面。
 5. 音量使用 Settings 的 Audio 音量值，默认 55，0 为静音。小智离开页面后释放音频；音乐离开页面也会停止并释放音频，返回音乐保留曲目选择，点击 Play 从该曲开头播放。
 
@@ -74,7 +74,7 @@ idf.py -p COMx flash monitor
 | esp32_s3_touch_rlcd_4_2c.bin | 0x10000 |
 | srmodels/srmodels.bin | 0xF10000 |
 
-原 NVS、8 MiB APP 和 7 MiB storage 的位置、大小均保留，在 16 MiB Flash 的剩余尾部加入 960 KiB 的 model 分区。当前只启用“你好小智”模型。新增中文字体及语音常量较大，配置保留指令从 PSRAM 执行、常量留在 Flash，给语音处理留出更多 PSRAM 工作空间。
+16 MiB Flash 末尾预留 960 KiB 的 `model` 分区，默认打包 **Hi ESP** 的 WakeNet9 模型 `wn9_hiesp`。使用 `idf.py flash` 烧录应用和模型。模型不可用时，页面会提示使用 **Talk**。
 
 ## 内存分配与安装失败处理
 

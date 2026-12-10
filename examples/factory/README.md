@@ -2,17 +2,15 @@
 
 [English](README.md) | [简体中文](README_ZH.md)
 
-Connect USB power to try 11 apps, including drawing, photos, music, voice chat, and hardware tests, on a black/white/red ST7306 screen. This guide starts with your first power-on and explains how to use each app.
+Connect USB power to try 11 apps, including photos, music, voice chat, and hardware tests. This guide starts with your first power-on and explains how to use each app.
 
-App pages use white backgrounds, black titles, outlines and card headers, and selective red accents. Red highlights primary actions, temperature readings, progress and small navigation markers. Photos preserve red areas and dither other colors to black and white; the drawing canvas remains black and white.
-
-The desktop uses a white status bar with black indicators and a short red accent, matching the app headers. App icons use black, white and red. Swipe between its two pages; the red marker at the bottom shows the current page.
+Both desktop pages show the time, Wi-Fi and battery status on a black status bar. The battery reading turns red at 20% or below. The red marker at the bottom shows the current page.
 
 ## 1. Try This First
 
 1. Place the board somewhere well lit, then connect USB power. The screen **has no backlight** and needs ambient light to be readable.
-2. Wait for the app icons to appear. Tap **Drawing**, then draw a few lines with your finger in the blank area.
-3. Tap **Clear** at the upper right. The canvas should become blank. Tap **Back** at the upper left to return to the desktop.
+2. Open **Drawing** and drag one or two fingers across the screen to see the trails, crosshairs and live coordinates.
+3. Lift one finger and check that its crosshair clears while its trail stays visible. Tap **Back** at the upper left to return to the desktop.
 4. Swipe left on the desktop to find **Button Test** on the second page. Press and release the board's Custom and BOOT buttons. Both items should show PASS.
 5. Tap the upper-right back arrow to return to the desktop. You can now connect to Wi-Fi or try another offline app.
 
@@ -22,7 +20,7 @@ The desktop uses a white status bar with black indicators and a short red accent
 
 | What you want to try | What to prepare |
 | --- | --- |
-| Drawing, 2048, screen/button tests, temperature and humidity | Just connect power |
+| Touch testing, 2048, screen/button tests, temperature and humidity | Just connect power |
 | Automatic Beijing time and weather | An Internet-connected 2.4 GHz Wi-Fi network |
 | Voice chat | Internet-connected 2.4 GHz Wi-Fi, a compatible speaker, and Xiaozhi device binding on first use |
 | Photos | A FAT32 microSD card with JPG files |
@@ -117,21 +115,21 @@ Put actual **MP3** files directly in the music folder, with names such as `01_so
 
 ## 4. Use Each App
 
-### Drawing: draw on the screen
+### Drawing: full-screen two-finger drawing
 
-1. Open **Drawing** and drag your finger across the blank area to draw black lines.
-2. Tap **Clear** at the upper right to erase the whole canvas.
-3. Tap **Back** at the upper left to return to the desktop.
-
-Drawings are temporary and are not saved. Reopening the app gives you a blank canvas.
+1. Open **Drawing** and drag a finger around the screen edges to check the trail, crosshair and live coordinates. The canvas extends to the top of the screen, with the title and **Back** button overlaid.
+2. Drag two fingers independently to draw black and red trails. When you lift one finger, its crosshair disappears and its trail stays on the screen. Your next touch starts a new stroke.
+3. Tap **Back** at the upper left to return to the desktop. Open **Drawing** again to start with a blank canvas.
 
 ### AIChats: talk to Xiaozhi
 
 1. Connect to Wi-Fi as described in Section 2, check that the speaker is connected, and open **AIChats**.
 2. If an activation code appears, follow the on-screen instructions to add the device in the Xiaozhi console and enter the code. After binding, wait for the device to become ready.
-3. Say “**你好小智**” (Ni hao Xiao Zhi), or tap **Talk**, then ask a question such as “What day is it today?”
-4. Finish speaking and wait. Conversation text appears on the screen, and the speaker plays the reply. Tap **Stop** to end the interaction, or use the wake word to interrupt a reply.
-5. Tap the upper-right back arrow to exit. The board stops listening for the wake word after you leave the app.
+3. Say **Hi ESP** or tap **Talk**, then ask a question such as “What day is it today?”
+4. Finish speaking and wait. The screen shows the conversation and the speaker plays the reply. Say **Hi ESP** again to interrupt a reply, or tap **Stop** to end the conversation.
+5. Tap the back arrow at the upper right to exit. The wake word works only while AIChats is open.
+
+The merged factory image includes the speech model. If you build from source and the standby screen shows only **Tap Talk to start.**, use `idf.py flash` to flash the application and speech model together. The Xiaozhi service controls the reply language.
 
 If you cannot hear a reply, raise the Settings volume, make sure it is not 0, and check the speaker. For network errors, check that your Wi-Fi has Internet access.
 
@@ -203,7 +201,7 @@ Wait for normal startup before testing BOOT. Holding BOOT while powering on may 
 
 ### Display Test: check black, white, and red pixels
 
-1. Open **Display Test**. The screen stays **all black for 10 seconds**, then **all white for 5 seconds**, then **all red for 5 seconds**, repeating continuously.
+1. Open **Display Test**. The screen cycles through **all black for 10 seconds**, **all white for 5 seconds**, **all red for 5 seconds**, and **vertical black, white, and red bars from left to right for 5 seconds**.
 2. In good lighting, look for pixels that stay unchanged or areas that appear uneven.
 3. To exit, **tap the screen twice in quick succession**. If it does not exit, try two taps closer together.
 
@@ -257,7 +255,7 @@ idf.py flash monitor
 
 Press `Ctrl+]` to exit the serial monitor. To change the weather city, run `idf.py menuconfig`, edit the city settings under **RLCD Weather**, then rebuild and flash.
 
-If you have a **complete merged BIN** for this product, use address **0x0**, ESP32-S3, 16 MB Flash, DIO, and 80 MHz. The generated `build/esp32_s3_touch_rlcd_4_2c.bin` is only the application image; do not flash it at 0x0 as a complete firmware. When flashing from source for the first time, use `idf.py flash` so that the speech model and other required contents are included according to `build/flash_args`.
+To restore the factory firmware, follow the [download and flashing instructions](../../firmware/README.md) and write the complete BIN at `0x0`. When building from source, use `idf.py flash` to write the application, speech model and other images listed in `build/flash_args`.
 
 Erasing or writing a full image may clear saved Wi-Fi, volume, and activation information. Set these up again using the steps above. Files on the SD card are unaffected.
 

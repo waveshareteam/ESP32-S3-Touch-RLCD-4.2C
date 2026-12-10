@@ -43,7 +43,7 @@
             "examples/factory/components/Weather/**",
             "examples/factory/components/rlcd_desktop/**",
             "examples/factory/components/rlcd_ui/**",
-            "examples/factory/components/esp_rlcd_st7306/**"
+            "examples/factory/components/esp_lcd_st7306/**"
           ]
         },
         {
@@ -55,7 +55,14 @@
         {
           "category": "first_party_wrapper",
           "patterns": [
-            "examples/esp-idf/*/components/esp_rlcd_st7306/**"
+            "examples/esp-idf/*/components/esp_lcd_st7306/**"
+          ]
+        },
+        {
+          "category": "first_party_wrapper",
+          "patterns": [
+            "examples/factory/components/esp_lcd_touch_cst836u/**",
+            "examples/esp-idf/*/components/esp_lcd_touch_cst836u/**"
           ]
         }
       ]

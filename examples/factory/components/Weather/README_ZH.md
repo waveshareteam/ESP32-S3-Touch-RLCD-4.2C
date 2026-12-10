@@ -2,7 +2,7 @@
 
 [English](README.md) | [简体中文](README_ZH.md)
 
-Weather 按 `Games` 的 Brookesia APP 结构封装，适配 400 × 300、LVGL 9.5 的 I1 黑白显示。UI 使用已确认的预览布局：顶部返回、标题和日期，中部城市、温度与天气图案，底部湿度、风速、风向。天气页面不包含配网入口。
+Weather 使用 Brookesia APP 结构，界面为 400 × 300。顶部显示标题和日期，中部显示城市、温度与天气图案，底部显示湿度、风速和风向。温度和湿度读数使用红色。
 
 ## 联网与使用
 
@@ -24,13 +24,13 @@ Wi-Fi 扫描页仅查看网络，不能点选连接。普通连接失败不会�
 ```text
 Weather.hpp / Weather.cpp     单例、Brookesia 生命周期
 weather_init/                UI 创建/销毁、暂停恢复、快照更新
-ui/                          400x300 黑白天气布局与网络状态提示
+ui/                          400x300 天气界面与网络状态提示
 custom/weather_model.*       原 C5 字段解析、英文显示、URL 编码
 service/weather_service.*    后台 HTTP 请求、刷新调度、缓存
 service/weather_body.*       有长度和超时限制的响应正文读取
 assets/weather_icons.*       按天气状态切换的 I1 图案与接口声明
-assets/image_weather_mono.c  用户提供的太阳云朵桌面图标，64x64 I1 C 数组
-assets/image_weather_mono.png 与桌面图标 C 数组一致的黑白预览
+assets/image_weather_mono.c  当前桌面图标，64x64 黑白红 I2 C 数组
+assets/image_weather_mono.png 桌面图标的黑白设计参考
 assets/make_icons.c          天气状态图案生成工具，不生成桌面图标，不参与固件编译
 ../network_service/          共享网络连接、凭据存储及设置 APP 调用的配网服务
 ```
@@ -69,7 +69,7 @@ Settings 的 Network setup 页面通过 `wifi_manager_start_provisioning()` 启�
 - `RLCD_WEATHER_PROVINCE`、`RLCD_WEATHER_CITY`：请求使用的省份和城市。
 - `RLCD_WEATHER_CITY_LABEL`：屏幕显示名，使用现有字体支持的英文。
 
-工程启用 Montserrat 48 大温度字体。天气图案和桌面图标已封装成 I1 C 数组，无需从文件系统加载图片。
+工程启用 Montserrat 48 温度字体。天气图案使用 I1，桌面图标使用 I2，两者均编译到固件中。
 
 ## 编译与验证
 

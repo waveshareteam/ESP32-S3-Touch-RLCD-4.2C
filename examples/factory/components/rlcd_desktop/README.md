@@ -4,7 +4,7 @@
 
 ## What It Does
 
-Adds a white 40-pixel desktop header with black time, expression, Wi-Fi connection icon and battery percentage. A thin black bottom rule and short red accent match the app headers. The battery outline is black and its fill follows the voltage-based estimate. The percentage and fill turn red at 20% or below and black above 20%; unavailable readings show black `--%` and an empty outline. Application pages retain the full display area.
+Adds a black 40-pixel desktop status bar with white time, expression, Wi-Fi and battery indicators. The battery outline stays white. Its percentage and fill turn red at 20% or below. Unavailable readings show white `--%` and an empty outline.
 
 The launcher has two pages with native 64×64 black, white and red I2 icons. The first page contains eight apps in a 4×2 grid. The second contains matching switch, display and microphone icons for Button Test, Display Test and Mic Test. A red page marker identifies the current page.
 
